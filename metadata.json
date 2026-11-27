@@ -1,0 +1,6 @@
+{
+  "name": "Palm Beach Hotel Visakhapatnam",
+  "description": "Discover Palm Beach Hotel in Visakhapatnam near VUDA Park and RK Beach. Explore room categories, hotel amenities, dining and direct WhatsApp booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
