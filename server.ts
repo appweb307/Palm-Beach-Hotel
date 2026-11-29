@@ -206,6 +206,7 @@ async function createServer() {
     app.use(
       express.static(distDir, {
         index: false,
+        redirect: false,
         maxAge: '7d',
       }),
     );
@@ -235,7 +236,10 @@ async function createServer() {
         const mod = await vite.ssrLoadModule('/src/entry-server.tsx');
         renderFn = mod.render;
       } else {
-        template = fs.readFileSync(path.resolve(__dirname, 'dist/index.html'), 'utf8');
+        const templatePath = fs.existsSync(path.resolve(__dirname, 'dist/server/template.html'))
+          ? path.resolve(__dirname, 'dist/server/template.html')
+          : path.resolve(__dirname, 'dist/index.html');
+        template = fs.readFileSync(templatePath, 'utf8');
         const serverBundlePath = path.resolve(__dirname, 'dist/server/entry-server.mjs');
         const mod = await import(serverBundlePath);
         renderFn = mod.render;

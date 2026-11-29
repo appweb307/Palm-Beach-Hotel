@@ -104,6 +104,11 @@ export function ContactPage() {
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(form),
       });
+      if (res.status === 404 || res.status === 405) {
+        throw new Error(
+          'Online form storage is unavailable on this static host. Please send your enquiry directly using WhatsApp Booking or our reservation email.',
+        );
+      }
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data?.error || 'Unable to record your enquiry at this moment.');
